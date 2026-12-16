@@ -6,5 +6,5 @@ export const trabajos = [
   {clase:'Trabajo integrado', tipo:'Trabajo práctico', titulo:'Trabajo integrado con IA', descripcion:'Documento de la cursada de Ingeniería de Requerimientos.', archivo:'tp-integrado-ia.docx'},
   {clase:'Trabajo integrado', tipo:'Trabajo práctico', titulo:'Trabajo integrado con IA N.º 3', descripcion:'Documento de la cursada de Ingeniería de Requerimientos.', archivo:'tp-integrado-ia-3.docx'},
   {clase:'Grupo 3', tipo:'Grupal', titulo:'Metodologías de desarrollo de software', descripcion:'Cascada, RUP, modelo en V, metodologías ágiles y modelos de madurez.', archivo:'grupo-3-metodologias.docx'},
-  {clase:'Grupo 3', tipo:'Grupal', titulo:'TP integrador · Entrega 2', descripcion:'Transcripción del podcast sobre el sistema de gestión de un taller de detailing automotor.', archivo:'grupo-3-entrega-2.docx'},
+  {clase:'Grupo 3', tipo:'Grupal', titulo:'TP integrador · Entrega 2', descripcion:'Transcripción del podcast sobre el sistema de gestión de un taller de detailing automotor.', archivo:'grupo-3-entrega-2.docx', video:'https://youtu.be/XLZNkgVWMvg'},
 ];
