@@ -7,7 +7,14 @@ import { trabajos } from '../data/trabajos';
     <section id="cursada" class="course-section">
       <div class="wrap">
         <div class="section-intro"><div><p class="eyebrow">CURSADA 2026</p><h1 class="course-title">Ingeniería de Requerimientos</h1></div><p>Trabajos prácticos para descargar.</p></div>
-        <div class="filters" role="group" aria-label="Filtrar trabajos" hidden><button data-filter="Todos" aria-pressed="true">Todos <span>{trabajos.length}</span></button><button data-filter="Ejercitación" aria-pressed="false">Ejercitaciones</button><button data-filter="Reseña" aria-pressed="false">Reseñas</button><button data-filter="Trabajo práctico" aria-pressed="false">Integrados</button><button data-filter="Grupal" aria-pressed="false">Grupales</button></div>
+        <div class="filters" role="group" aria-label="Filtrar trabajos" hidden>
+          <button data-filter="Todos" aria-pressed="true">Todos <span>{trabajos.length}</span></button>
+          <button data-filter="Ejercitación" aria-pressed="false">Ejercitaciones</button>
+          <button data-filter="Actividad de clase" aria-pressed="false">Actividades de clase</button>
+          <button data-filter="Reseña" aria-pressed="false">Reseñas</button>
+          <button data-filter="Trabajo práctico" aria-pressed="false">Integrados</button>
+          <button data-filter="Grupal" aria-pressed="false">Grupales</button>
+        </div>
         <p id="resultados" class="sr-only" aria-live="polite"></p>
         {[false, true].map(grupal => (
           <section class="work-section" id={grupal ? 'grupales' : 'individuales'}>
