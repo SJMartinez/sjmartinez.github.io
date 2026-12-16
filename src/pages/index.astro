@@ -13,7 +13,7 @@ import { trabajos } from '../data/trabajos';
           <section class="work-section" id={grupal ? 'grupales' : 'individuales'}>
             {grupal && <header style="margin: 2.5rem 0 1.25rem"><h2>Grupales</h2><p>Grupo 3 · Luca Dellacha y Santiago Martínez</p></header>}
             <div class="works">
-          {trabajos.filter(t => (t.tipo === "Grupal") === grupal).map(t=>(<article class="work" data-tipo={t.tipo}><div class="work-class"><span>{t.clase}</span><small>{t.tipo}</small></div><div class="work-copy"><h3>{t.titulo}</h3><p>{t.descripcion}</p>{t.video && <a class="text-link" style="display:inline-block;margin-top:.65rem" href={t.video} target="_blank" rel="noopener noreferrer">Ver podcast en YouTube</a>}</div><a class="download" href={'/documentos/'+t.archivo} download aria-label={'Descargar '+t.titulo+' en Word'}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v5h4M10 12h5M10 16h5" /></svg><span>Descargar Word<small>DOCX</small></span></a></article>))}
+          {trabajos.filter(t => (t.tipo === "Grupal") === grupal).map(t=>(<article class="work" data-tipo={t.tipo}><div class="work-class"><span>{t.clase}</span><small>{t.tipo}</small></div><div class="work-copy"><h3>{t.titulo}</h3>{t.descripcion && <p>{t.descripcion}</p>}{t.video && <a class="text-link" style="display:inline-block;margin-top:.65rem" href={t.video} target="_blank" rel="noopener noreferrer">Ver podcast en YouTube</a>}</div><a class="download" href={t.archivo ? '/documentos/'+t.archivo : '#'} download={!!t.archivo} aria-label={'Descargar '+t.titulo+' en Word'}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v5h4M10 12h5M10 16h5" /></svg><span>Descargar Word<small>DOCX</small></span></a></article>))}
             </div>
           </section>
         ))}
@@ -22,6 +22,7 @@ import { trabajos } from '../data/trabajos';
 
   </main>
   <script>
+    document.querySelectorAll('.download[href="#"]').forEach(a => a.addEventListener('click', event => event.preventDefault()));
     const filters = document.querySelector<HTMLElement>('.filters');
     if(filters) filters.hidden=false;
     document.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach(button=>{
